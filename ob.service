@@ -1,0 +1,16 @@
+[Unit]
+Description=ob box lifecycle
+Wants=network-online.target
+After=network-online.target local-fs.target remote-fs.target
+
+[Service]
+Type=oneshot
+# Keeps the service "active" after start, so that ob stop runs at shutdown.
+RemainAfterExit=yes
+ExecStart=/opt/ob/ob start
+ExecStop=/opt/ob/ob stop
+TimeoutStartSec=5min
+TimeoutStopSec=2min
+
+[Install]
+WantedBy=multi-user.target

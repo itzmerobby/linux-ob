@@ -1,0 +1,14 @@
+#!/bin/sh
+# ob start -> /etc/ob/start     ob stop -> /etc/ob/stop
+case "${1:-}" in
+  start|stop) ;;
+  *) echo "usage: ob {start|stop}" >&2; exit 2 ;;
+esac
+[ "$(id -u)" -eq 0 ] || { echo "ob: must run as root" >&2; exit 1; }
+
+script="${OB_DIR:-/etc/ob}/$1"
+[ -e "$script" ] || { echo "ob: $script not found, nothing to do"; exit 0; }
+[ -x "$script" ] || { echo "ob: $script is not executable (chmod +x $script)" >&2; exit 126; }
+
+echo "ob: running $script"
+exec "$script"
